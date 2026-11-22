@@ -4,7 +4,7 @@
 
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-CC2927?logo=microsoftsqlserver&logoColor=white)](https://learn.microsoft.com/en-us/sql/sql-server/)
 ![Case Studies](https://img.shields.io/badge/Case%20Studies-8-blue)
-![Progress](https://img.shields.io/badge/Progress-3%2F8%20Weeks-orange)
+![Progress](https://img.shields.io/badge/Progress-4%2F8%20Weeks-orange)
 
 Welcome! This repository documents my **8-week SQL challenge**, where I solve original business cases using Microsoft SQL Server, real-world datasets, and synthetic data.
 
@@ -28,7 +28,7 @@ The goal is to strengthen my SQL skills while developing the analytical thinking
 | [01](./week-01-customer-analytics/) | Customer Analytics | Data profiling, transaction analysis, customer revenue, purchasing behavior | ✅ Completed |
 | [02](./week-02-service-request-operations/) | NYC 311 Service Request Operations & Performance | Data quality, service demand, geographic analysis, window functions, resolution times | ✅ Completed |
 | [03](./week-03-subscription-analytics/) | StreamFlow Subscription Analytics & Customer Lifecycle | Subscription conversion, churn, plan transitions, retention, payment generation, revenue analysis | ✅ Completed |
-| 04 | To be announced | CTEs, subqueries, and analytical logic | 🔜 Planned |
+| [04](./week-04-equipment-rental-growth/) | Andes Equipment Rental — Growth & Fleet Allocation | Business growth · Fleet utilization · Performance trends | ✅ Completed |
 | 05 | To be announced | Advanced window functions and ranking | 🔜 Planned |
 | 06 | To be announced | Customer segmentation and performance analysis | 🔜 Planned |
 | 07 | To be announced | Advanced analytical case study | 🔜 Planned |
@@ -123,6 +123,33 @@ Using SQL Server, I analyzed customer acquisition, trial conversion, subscriptio
 
 ---
 
+### Week 4 — Andes Equipment Rental — Growth & Fleet Allocation
+
+**Business question:** Which branches and equipment drive growth, and where should fleet capacity be added or reallocated?
+
+**Dataset:** Synthetic equipment rental data generated in T-SQL.
+
+The project simulates a construction equipment rental company in Colombia with 3 tables and approximately 5,800 rows: 6 branches, 120 fleet units, and 5,709 rentals from 2024 to 2025.
+
+**Key activities:**
+- Generated deterministic synthetic data with a single T-SQL script.
+- Validated key columns, duplicates, date ranges, and revenue values.
+- Measured fleet utilization and revenue per available day by branch and category.
+- Analyzed monthly and year-over-year revenue trends using window functions.
+
+**Key findings:**
+- Excavators drive **50.9% of revenue** from only 19% of rentals; Bogotá alone contributes **31.6%** of the $5.73M total.
+- Fleet utilization ranges from **84.1% (Cartagena)** to **37.1% (Bucaramanga)**, which points to reallocating units between branches.
+- An excavator earns **2.2× more per available day** in Cartagena ($254) than in Bucaramanga ($115); the same ranking holds in all 5 categories.
+- Monthly revenue grew **56%** in two steps that match fleet expansions (Jul 2024 +13.5%, Mar 2025 +16.4%), then flattened at about $275K per month.
+- Revenue grew **27.8% YoY** to $3.21M; Bogotá and Medellín make up **half of 2025 revenue**, and every branch grew.
+
+**Key takeaway:** Growth follows capacity — moving idle units to high-demand branches is the fastest lever.
+
+📂 **[Explore Week 4 — Andes Equipment Rental — Growth & Fleet Allocation](./week-04-equipment-rental-growth/)**
+
+---
+
 ## 🛠️ Tools & Techniques
 
 **Database and development environment**
@@ -146,6 +173,12 @@ Using SQL Server, I analyzed customer acquisition, trial conversion, subscriptio
 - Median calculation using `PERCENTILE_CONT`
 - Subqueries and `CROSS APPLY`
 - Iterative processing using `WHILE` loops
+- Subtotals with `GROUP BY ROLLUP` and `GROUPING()`
+- Pre-aggregating to one row per unit to avoid join fan-out
+- Ranking within groups using `RANK() OVER (PARTITION BY)`
+- Moving averages with `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`
+- Running totals and shares with `SUM() OVER ()`
+- Deterministic synthetic data generation in T-SQL
 - Percentage calculations and analytical metrics
 
 Additional SQL techniques and tools will be introduced as the challenge progresses.
@@ -197,7 +230,13 @@ Each case study follows a consistent process:
 │       ├── 06_payments_generation.sql
 │       └── 07_revenue_analysis.sql
 │
-├── week-04/
+├── week-04-equipment-rental-growth/
+│   ├── README.md
+│   └── sql/
+│       ├── 00_database_setup.sql
+│       ├── 01_data_validation.sql
+│       └── 02_business_analysis.sql
+│
 ├── week-05/
 ├── week-06/
 ├── week-07/

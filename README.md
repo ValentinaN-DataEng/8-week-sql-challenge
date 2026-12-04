@@ -4,7 +4,7 @@
 
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-CC2927?logo=microsoftsqlserver&logoColor=white)](https://learn.microsoft.com/en-us/sql/sql-server/)
 ![Case Studies](https://img.shields.io/badge/Case%20Studies-8-blue)
-![Progress](https://img.shields.io/badge/Progress-4%2F8%20Weeks-orange)
+![Progress](https://img.shields.io/badge/Progress-5%2F8%20Weeks-orange)
 
 Welcome! This repository documents my **8-week SQL challenge**, where I solve original business cases using Microsoft SQL Server, real-world datasets, and synthetic data.
 
@@ -29,7 +29,7 @@ The goal is to strengthen my SQL skills while developing the analytical thinking
 | [02](./week-02-service-request-operations/) | NYC 311 Service Request Operations & Performance | Data quality, service demand, geographic analysis, window functions, resolution times | ✅ Completed |
 | [03](./week-03-subscription-analytics/) | StreamFlow Subscription Analytics & Customer Lifecycle | Subscription conversion, churn, plan transitions, retention, payment generation, revenue analysis | ✅ Completed |
 | [04](./week-04-equipment-rental-growth/) | Andes Equipment Rental — Growth & Fleet Allocation | Business growth · Fleet utilization · Performance trends | ✅ Completed |
-| 05 | To be announced | Advanced window functions and ranking | 🔜 Planned |
+| [05](./week-05-ruta-fresca-delivery-threshold/) | Ruta Fresca — Free-Delivery Threshold Impact | Data cleaning, before/after impact analysis | ✅ Completed |
 | 06 | To be announced | Customer segmentation and performance analysis | 🔜 Planned |
 | 07 | To be announced | Advanced analytical case study | 🔜 Planned |
 | 08 | To be announced | Capstone analysis and business recommendations | 🔜 Planned |
@@ -150,6 +150,33 @@ The project simulates a construction equipment rental company in Colombia with 3
 
 ---
 
+### Week 5 — Ruta Fresca — Free-Delivery Threshold Impact
+
+**Business question:** Did replacing a flat delivery fee with free delivery over COP 80,000 increase total revenue, and in which zones?
+
+**Dataset:** Synthetic grocery delivery orders (5,754 raw → 5,589 clean), 24 weeks, 5 Bogotá zones.
+
+I cleaned a messy raw export (mixed date formats, inconsistent text, duplicates, invalid values), then measured the policy's impact overall and by zone.
+
+**Key activities:**
+- Cleaned the raw data with documented row counts for every issue.
+- Built a weekly KPI series with CTEs.
+- Used window functions: `LAG`, a moving average, and `RANK`.
+- Compared before vs after with conditional aggregation.
+
+**Key findings:**
+- AOV is set by zone, not by channel: Kennedy and Engativa run about **11% below** the other zones, while all channels sit within 1% of each other.
+- The effect was immediate and lasting in Chapinero, Usaquen and Suba: the share of orders at or above the free-delivery threshold rose from about **25%** to **43–56%** every week after the change. In Kennedy and Engativa it was large but volatile week to week, with the 12-week average rising from about **9%** to about **25%**.
+- The AOV jump in week 13 (**+18.4%**) was three times the normal weekly swing, and the 4-week moving average rose about **11%** by week 24.
+- The free-delivery threshold paid off: **COP 5.5M** in fees given up was outweighed by **COP 33.9M** in extra sales, for **+16.1% total revenue**.
+- The policy worked in all 5 zones (**+15% to +19.5%** total revenue); lower-AOV zones gained the most, so no zone needs a rollback.
+
+**Key takeaway:** Clean first, then measure. A verified clean table made the before/after comparison trustworthy, and the result supports keeping the threshold everywhere.
+
+📂 **[Explore Week 5 — Ruta Fresca — Free-Delivery Threshold Impact](./week-05-ruta-fresca-delivery-threshold/)**
+
+---
+
 ## 🛠️ Tools & Techniques
 
 **Database and development environment**
@@ -179,7 +206,13 @@ The project simulates a construction equipment rental company in Colombia with 3
 - Moving averages with `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`
 - Running totals and shares with `SUM() OVER ()`
 - Deterministic synthetic data generation in T-SQL
+- Parsing mixed date formats with `CONVERT` style codes
+- Text-to-number cleaning with `REPLACE` + `CAST`
+- Case-sensitive checks with `COLLATE`
+- Deduplication with verification (distinct IDs = distinct full rows)
+- Unpivoting metrics with `CROSS APPLY (VALUES …)`
 - Percentage calculations and analytical metrics
+- Percentage points vs percent change
 
 Additional SQL techniques and tools will be introduced as the challenge progresses.
 
@@ -237,7 +270,13 @@ Each case study follows a consistent process:
 │       ├── 01_data_validation.sql
 │       └── 02_business_analysis.sql
 │
-├── week-05/
+├── week-05-ruta-fresca-delivery-threshold/
+│   ├── README.md
+│   └── sql/
+│       ├── 00_database_setup.sql
+│       ├── 01_data_cleaning.sql
+│       └── 02_business_analysis.sql
+│
 ├── week-06/
 ├── week-07/
 └── week-08/

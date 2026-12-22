@@ -4,7 +4,7 @@
 
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-CC2927?logo=microsoftsqlserver&logoColor=white)](https://learn.microsoft.com/en-us/sql/sql-server/)
 ![Case Studies](https://img.shields.io/badge/Case%20Studies-8-blue)
-![Progress](https://img.shields.io/badge/Progress-5%2F8%20Weeks-orange)
+![Progress](https://img.shields.io/badge/Progress-6%2F8%20Weeks-orange)
 
 Welcome! This repository documents my **8-week SQL challenge**, where I solve original business cases using Microsoft SQL Server, real-world datasets, and synthetic data.
 
@@ -30,7 +30,7 @@ The goal is to strengthen my SQL skills while developing the analytical thinking
 | [03](./week-03-subscription-analytics/) | StreamFlow Subscription Analytics & Customer Lifecycle | Subscription conversion, churn, plan transitions, retention, payment generation, revenue analysis | ✅ Completed |
 | [04](./week-04-equipment-rental-growth/) | Andes Equipment Rental — Growth & Fleet Allocation | Business growth · Fleet utilization · Performance trends | ✅ Completed |
 | [05](./week-05-ruta-fresca-delivery-threshold/) | Ruta Fresca — Free-Delivery Threshold Impact | Data cleaning, before/after impact analysis | ✅ Completed |
-| 06 | To be announced | Customer segmentation and performance analysis | 🔜 Planned |
+| [06](./week-06-cumbre-coffee-digital-funnel/) | Cumbre Coffee Co. — Digital Funnel & Campaign Analysis | Digital analytics, conversion funnel, product conversion, campaign performance | ✅ Completed |
 | 07 | To be announced | Advanced analytical case study | 🔜 Planned |
 | 08 | To be announced | Capstone analysis and business recommendations | 🔜 Planned |
 
@@ -177,6 +177,34 @@ I cleaned a messy raw export (mixed date formats, inconsistent text, duplicates,
 
 ---
 
+### Week 6 — Cumbre Coffee Co. — Digital Funnel & Campaign Analysis
+
+**Business question:** Where do online visitors drop off before buying, which products convert, and do campaigns bring better customers or just more traffic?
+
+**Dataset:** Synthetic e-commerce event log — 4 tables, 4,290 rows (900 visits, 3,375 events), Jul–Nov 2026.
+
+I validated the event log of a fictional online coffee shop in Bogotá, then measured its conversion funnel, product performance, entry products, and three marketing campaigns.
+
+**Key activities:**
+- Validated the event log: orphan events, missing checkouts, and out-of-order timestamps.
+- Built a conversion funnel with per-visit flags.
+- Measured product conversion with indirect attribution through cart adds.
+- Identified the first product viewed in each visit with `ROW_NUMBER`.
+- Compared campaigns with normal days using date-range joins.
+
+**Key findings:**
+- Campaign months lifted traffic up to **51%** above July (207 vs 137 visits) and deepened sessions from **2.91 to 4.23** events per visit; mobile drives **55%** of visits but has the lowest engagement.
+- **13.7%** of product views end in a purchase; Paper Filters convert at **23.8%** while the premium Geisha Reserve, the 2nd most viewed product, converts at only **6.7%**.
+- **19%** of visits end in a purchase; the biggest leak is product view → cart (**58% drop-off**), while **81%** of visits that reach checkout complete the order.
+- Visits that start on Gooseneck Kettle, Paper Filters or House Espresso Blend convert at **31–33%**, against **24.0%** for the most common entry product; buyers take about **7.9 minutes** from first cart add to purchase.
+- Campaign periods (35% of days) generated **63% of revenue**; Black Friday Brew converted at **2.7×** the no-campaign rate (37.0% vs 13.5%) with **10.5% higher AOV**.
+
+**Key takeaway:** The checkout works; the money is lost on product pages, and well-timed campaigns nearly triple conversion.
+
+📂 **[Explore Week 6 — Cumbre Coffee Co. — Digital Funnel & Campaign Analysis](./week-06-cumbre-coffee-digital-funnel/)**
+
+---
+
 ## 🛠️ Tools & Techniques
 
 **Database and development environment**
@@ -211,6 +239,10 @@ I cleaned a messy raw export (mixed date formats, inconsistent text, duplicates,
 - Case-sensitive checks with `COLLATE`
 - Deduplication with verification (distinct IDs = distinct full rows)
 - Unpivoting metrics with `CROSS APPLY (VALUES …)`
+- Funnel flags per visit with `MAX(CASE …)`
+- Indirect attribution of purchases through cart events
+- Date-range joins with `CAST(… AS DATE) BETWEEN`
+- Reshaping a summary row into stages with `UNION ALL`
 - Percentage calculations and analytical metrics
 - Percentage points vs percent change
 
@@ -277,7 +309,13 @@ Each case study follows a consistent process:
 │       ├── 01_data_cleaning.sql
 │       └── 02_business_analysis.sql
 │
-├── week-06/
+├── week-06-cumbre-coffee-digital-funnel/
+│   ├── README.md
+│   └── sql/
+│       ├── 00_database_setup.sql
+│       ├── 01_data_validation.sql
+│       └── 02_business_analysis.sql
+│
 ├── week-07/
 └── week-08/
 ```

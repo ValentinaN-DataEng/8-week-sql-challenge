@@ -14,14 +14,14 @@
 ## 📚 Table of Contents
 
 - [Business Scenario](#-business-scenario)
-- [Dataset Overview](#-dataset-overview)
+- [Dataset Overview](#️-dataset-overview)
 - [Data Validation](#-data-validation)
 - [Business Questions](#-business-questions)
 - [SQL Solutions](#-sql-solutions)
 - [Key Findings](#-key-findings)
-- [Limitations](#-limitations)
+- [Limitations](#️-limitations)
 - [Skills Practiced](#-skills-practiced)
-- [Project Structure](#-project-structure)
+- [Project Structure](#️-project-structure)
 - [Future Improvements](#-future-improvements)
 
 ---

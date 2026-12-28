@@ -4,7 +4,7 @@
 
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-CC2927?logo=microsoftsqlserver&logoColor=white)](https://learn.microsoft.com/en-us/sql/sql-server/)
 ![Case Studies](https://img.shields.io/badge/Case%20Studies-8-blue)
-![Progress](https://img.shields.io/badge/Progress-6%2F8%20Weeks-orange)
+![Progress](https://img.shields.io/badge/Progress-7%2F8%20Weeks-orange)
 
 Welcome! This repository documents my **8-week SQL challenge**, where I solve original business cases using Microsoft SQL Server, real-world datasets, and synthetic data.
 
@@ -31,7 +31,7 @@ The goal is to strengthen my SQL skills while developing the analytical thinking
 | [04](./week-04-equipment-rental-growth/) | Andes Equipment Rental — Growth & Fleet Allocation | Business growth · Fleet utilization · Performance trends | ✅ Completed |
 | [05](./week-05-ruta-fresca-delivery-threshold/) | Ruta Fresca — Free-Delivery Threshold Impact | Data cleaning, before/after impact analysis | ✅ Completed |
 | [06](./week-06-cumbre-coffee-digital-funnel/) | Cumbre Coffee Co. — Digital Funnel & Campaign Analysis | Digital analytics, conversion funnel, product conversion, campaign performance | ✅ Completed |
-| 07 | To be announced | Advanced analytical case study | 🔜 Planned |
+| [07](./week-07-obra-viva-merchandising-analysis/) | Obra Viva — Merchandising Analysis | Revenue and discounts, segment share, product penetration, product pairs | ✅ Completed |
 | 08 | To be announced | Capstone analysis and business recommendations | 🔜 Planned |
 
 *The roadmap is provisional. Upcoming case studies will be defined around their business scenarios, datasets, and analytical objectives.*
@@ -205,6 +205,34 @@ I validated the event log of a fictional online coffee shop in Bogotá, then mea
 
 ---
 
+### Week 7 — Obra Viva — Merchandising Analysis
+
+**Business question:** Which categories, segments, and products drive sales, where do discounts cost the most, and which products should be displayed together?
+
+**Dataset:** Synthetic retail sales — 2 tables, 2,804 rows (18 products, 1,000 transactions), Jan–Jun 2026.
+
+I validated the sales lines of a fictional home-improvement retailer in Bogotá, then measured revenue, discounts, segment shares, product penetration, and product pairs.
+
+**Key activities:**
+- Validated duplicates, nulls, orphan products, value ranges, and prices.
+- Calculated gross revenue, discounts, and net revenue by category.
+- Measured each segment's share of its category with window aggregates.
+- Ranked products within each segment.
+- Calculated product penetration and the most frequent product pairs.
+
+**Key findings:**
+- Paint led net revenue (**$46.0K**) but accounted for **53%** of all discounts, compared with **39.6%** of gross revenue.
+- Wall Paint generated **83%** of Paint's net revenue and Power Tools **76%** of Tools', while Electrical was almost evenly split.
+- The six segment-leading products generated **60%** of net revenue, led by Interior Paint (**$23.2K**).
+- Interior Paint and LED Bulb 4-Pack each appeared in **29.4%** of transactions, although LED bulbs earned less than half the net revenue.
+- Interior Paint and Paint Roller Set were the most frequent pair (**162 transactions**): **55%** of Interior Paint purchases included a roller set.
+
+**Key takeaway:** Revenue shows what sells, penetration shows what reaches customers, and pairs show what to place together. Shelf decisions need all three.
+
+📂 **[Explore Week 7 — Obra Viva — Merchandising Analysis](./week-07-obra-viva-merchandising-analysis/)**
+
+---
+
 ## 🛠️ Tools & Techniques
 
 **Database and development environment**
@@ -243,6 +271,9 @@ I validated the event log of a fictional online coffee shop in Bogotá, then mea
 - Indirect attribution of purchases through cart events
 - Date-range joins with `CAST(… AS DATE) BETWEEN`
 - Reshaping a summary row into stages with `UNION ALL`
+- Shares within a group with `SUM() OVER (PARTITION BY)`
+- Product penetration with `COUNT(DISTINCT)` and a `CROSS JOIN` total
+- Product pairs with a self-join (`a.id < b.id`)
 - Percentage calculations and analytical metrics
 - Percentage points vs percent change
 
@@ -316,7 +347,13 @@ Each case study follows a consistent process:
 │       ├── 01_data_validation.sql
 │       └── 02_business_analysis.sql
 │
-├── week-07/
+├── week-07-obra-viva-merchandising-analysis/
+│   ├── README.md
+│   └── sql/
+│       ├── 00_database_setup.sql
+│       ├── 01_data_validation.sql
+│       └── 02_business_analysis.sql
+│
 └── week-08/
 ```
 
